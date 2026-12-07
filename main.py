@@ -23,16 +23,29 @@ Deterministic, no network, no files read outside this repository.
 
 import os
 
+# Why this line won (chosen from 7 candidates): a concrete scene, a
+# concrete number, and a twist that lands on a named human twice.
+# 5:58pm pins the moment; the plane to Bali until Tuesday makes the
+# self-deception exact; and the punch lands on Sara — the shipper
+# outsourced QA to the one person he personally put on that plane.
 ENTRY = (
     "I shipped at 5:58pm telling myself Sara would catch it in QA \u2014 "
     "Sara's on a plane to Bali until Tuesday, and I booked her ticket."
 )
 
 
-def main() -> None:
-    text = ENTRY
+def validate(text: str) -> str:
+    """Gate check (mirrors RULES.txt): UTF-8 text of 1-140 characters,
+    not only whitespace, and a single line — a newline would break the
+    one-liner the judge reads."""
     assert 1 <= len(text.encode("utf-8")) <= 140, "entry must be 1-140 UTF-8 chars"
     assert text.strip(), "entry must not be only whitespace"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    return text
+
+
+def main() -> None:
+    text = validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
